@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Baby, Neha ❤️</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'rose-soft': '#fff0f3',
+                        'rose-pink': '#ffb3c6',
+                        'rose-medium': '#ff8fa3',
+                        'rose-dark': '#ff4d6d',
+                        'rose-accent': '#c9184a',
+                        'rose-deep': '#800f2f',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        cursive: ['Dancing Script', 'cursive'],
+                        romantic: ['Great Vibes', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fff0f3 0%, #ffe5ec 35%, #ffc2d1 70%, #ffb3c6 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Custom Glassmorphism Effect */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 20px 40px rgba(201, 24, 74, 0.08),
+                        0 5px 15px rgba(255, 77, 109, 0.05);
+        }
+
+        .glass-card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-card-hover:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 30px 60px rgba(201, 24, 74, 0.15);
+            border-color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Floating particles canvas container */
+        #hearts-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* Floating Hearts CSS Elements */
+        .floating-heart {
+            position: absolute;
+            color: #ff4d6d;
+            pointer-events: none;
+            user-select: none;
+            animation: floatUp 8s linear infinite;
+            filter: drop-shadow(0 2px 4px rgba(239, 68, 68, 0.2));
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) scale(0.3) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.8;
+            }
+            85% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.2) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Sparkle effect */
+        .sparkle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkleAnim 3s infinite ease-in-out;
+        }
+
+        @keyframes sparkleAnim {
+            0%, 100% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1); opacity: 0.9; box-shadow: 0 0 10px #fff, 0 0 20px #ff8fa3; }
+        }
+
+        /* Pulse glowing animation */
+        .glow-pulse {
+            animation: glow 2.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px #fff, 0 0 10px #ffb3c6, 0 0 15px #ff4d6d;
+            }
+            to {
+                text-shadow: 0 0 10px #fff, 0 0 20px #ff8fa3, 0 0 30px #c9184a;
+            }
+        }
+
+        /* Audio Float Button pulse */
+        .audio-pulse {
+            animation: pulse-ring 2s infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 77, 109, 0.6);
+            }
+            70% {
+                box-shadow: 0 0 0 18px rgba(255, 77, 109, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 77, 109, 0);
+            }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff0f3;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff8fa3;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff4d6d;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased font-sans relative">
+
+    <!-- Floating Background Particles -->
+    <div id="hearts-container"></div>
+
+    <!-- Music Player Toggle -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <audio id="bg-music" loop>
+            <source src="darkhaast.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+        <button id="music-btn" onclick="toggleMusic()" class="audio-pulse bg-gradient-to-r from-rose-dark to-rose-accent text-white p-4 rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 group focus:outline-none">
+            <i id="music-icon" class="fas fa-music text-xl group-hover:rotate-12 transition-transform"></i>
+            <span id="music-text" class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-500 ease-in-out font-medium text-sm ml-0 group-hover:ml-2">Play Darkhaast 🎵</span>
+        </button>
+    </div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-24">
+
+        <!-- Hero Section / Welcome -->
+        <section class="min-h-[90vh] flex flex-col justify-center items-center text-center relative py-12">
+            <!-- Top Tagline -->
+            <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full glass-card text-rose-dark font-medium text-sm sm:text-base mb-6 border border-rose-pink/50 animate-bounce">
+                <i class="fas fa-heart text-rose-dark"></i>
+                <span>Special Surprise for My Favorite Person</span>
+                <i class="fas fa-heart text-rose-dark"></i>
+            </div>
+
+            <!-- Main Heading -->
+            <h1 class="font-romantic text-6xl sm:text-7xl md:text-8xl lg:text-9xl text-rose-dark glow-pulse tracking-wide my-4 leading-tight">
+                Happy Girlfriend’s Day ❤️
+            </h1>
+
+            <!-- Subtitles -->
+            <div class="space-y-3 mt-4 max-w-2xl">
+                <h2 class="font-cursive text-3xl sm:text-4xl md:text-5xl text-rose-accent font-semibold">
+                    To My Baby, Neha
+                </h2>
+                <div class="flex items-center justify-center gap-3 text-rose-medium font-medium text-lg sm:text-xl">
+                    <span class="h-px w-12 bg-rose-medium/40"></span>
+                    <span>With all my love, From Piyush</span>
+                    <span class="h-px w-12 bg-rose-medium/40"></span>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-rose-dark opacity-80 cursor-pointer hover:opacity-100 transition-opacity" onclick="scrollToSection('timer-section')">
+                <span class="text-xs uppercase tracking-widest font-semibold">Scroll Down</span>
+                <i class="fas fa-chevron-down text-lg animate-bounce"></i>
+            </div>
+        </section>
+
+        <!-- Live Relationship Counter -->
+        <section id="timer-section" class="scroll-mt-12">
+            <div class="glass-card glass-card-hover rounded-3xl p-8 sm:p-12 text-center border border-white/60 relative overflow-hidden">
+                <div class="absolute -top-10 -left-10 w-32 h-32 bg-rose-pink/30 rounded-full blur-2xl"></div>
+                <div class="absolute -bottom-10 -right-10 w-32 h-32 bg-rose-dark/20 rounded-full blur-2xl"></div>
+
+                <div class="inline-block p-3 bg-rose-soft/80 rounded-2xl text-rose-accent mb-4 shadow-sm">
+                    <i class="fas fa-hourglass-half text-2xl animate-spin" style="animation-duration: 8s;"></i>
+                </div>
+                
+                <h3 class="font-cursive text-3xl sm:text-4xl text-rose-deep mb-2">Our Journey Together</h3>
+                <p class="text-rose-dark/80 text-sm sm:text-base font-medium mb-8">Counting every magical second since January 2, 2026</p>
+
+                <!-- Timer Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-3xl mx-auto">
+                    <div class="bg-white/60 backdrop-blur-md p-4 sm:p-6 rounded-2xl border border-rose-pink/40 shadow-sm">
+                        <span id="days" class="block font-bold text-3xl sm:text-5xl text-rose-accent">0</span>
+                        <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-gray-600 mt-1 block">Days</span>
+                    </div>
+                    <div class="bg-white/60 backdrop-blur-md p-4 sm:p-6 rounded-2xl border border-rose-pink/40 shadow-sm">
+                        <span id="hours" class="block font-bold text-3xl sm:text-5xl text-rose-accent">00</span>
+                        <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-gray-600 mt-1 block">Hours</span>
+                    </div>
+                    <div class="bg-white/60 backdrop-blur-md p-4 sm:p-6 rounded-2xl border border-rose-pink/40 shadow-sm">
+                        <span id="minutes" class="block font-bold text-3xl sm:text-5xl text-rose-accent">00</span>
+                        <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-gray-600 mt-1 block">Minutes</span>
+                    </div>
+                    <div class="bg-white/60 backdrop-blur-md p-4 sm:p-6 rounded-2xl border border-rose-pink/40 shadow-sm">
+                        <span id="seconds" class="block font-bold text-3xl sm:text-5xl text-rose-accent">00</span>
+                        <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-gray-600 mt-1 block">Seconds</span>
+                    </div>
+                </div>
+
+                <p class="text-rose-accent font-medium text-sm mt-8 italic">
+                    "And every second with you feels like a dream I never want to wake up from."
+                </p>
+            </div>
+        </section>
+
+        <!-- Photo Gallery Carousel Section -->
+        <section class="scroll-mt-12">
+            <div class="text-center mb-10">
+                <h2 class="font-cursive text-4xl sm:text-5xl text-rose-dark mb-3">Our Sweet Moments ✨</h2>
+                <p class="text-rose-deep/70 text-base max-w-md mx-auto">A glimpse of the beautiful memories we share and cherish together</p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-4 sm:p-8 relative max-w-4xl mx-auto shadow-2xl">
+                <!-- Gallery Main Display -->
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/5] sm:aspect-[16/10] bg-rose-soft/50 shadow-inner group">
+                    
+                    <!-- Carousel Track -->
+                    <div id="gallery-track" class="flex h-full w-full transition-transform duration-700 cubic-bezier(0.25, 1, 0.5, 1)">
+                        
+                        <!-- Slide 1 -->
+                        <div class="min-w-full h-full relative flex-shrink-0">
+                            <img src="file:///C:/Users/indir/Downloads/photo1.jpg.jpeg" alt="Neha smiling cute" class="w-full h-full object-cover object-center" onerror="this.src='https://images.unsplash.com/photo-1517841905240-472988babdf9?w=800&auto=format&fit=crop'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-6">
+                                <p class="text-white font-cursive text-2xl sm:text-3xl drop-shadow-md">Your radiant smile that brightens up my world ❤️</p>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2 -->
+                        <div class="min-w-full h-full relative flex-shrink-0">
+                            <img src="file:///C:/Users/indir/Downloads/photo2.jpg.jpeg" alt="Piyush and Neha at event" class="w-full h-full object-cover object-center" onerror="this.src='https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=800&auto=format&fit=crop'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-6">
+                                <p class="text-white font-cursive text-2xl sm:text-3xl drop-shadow-md">Fun days and joyful memories together 🎉</p>
+                            </div>
+                        </div>
+
+                        <!-- Slide 3 -->
+                        <div class="min-w-full h-full relative flex-shrink-0">
+                            <img src="file:///C:/Users/indir/Downloads/photo3.jpg.jpeg" alt="Piyush and Neha date night" class="w-full h-full object-cover object-center" onerror="this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&auto=format&fit=crop'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-6">
+                                <p class="text-white font-cursive text-2xl sm:text-3xl drop-shadow-md">Dressed up and creating memories side by side ✨</p>
+                            </div>
+                        </div>
+
+                        <!-- Slide 4 -->
+                        <div class="min-w-full h-full relative flex-shrink-0">
+                            <img src="file:///C:/Users/indir/Downloads/photo4.jpg.jpeg" alt="Neha with flower bouquet" class="w-full h-full object-cover object-center" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=800&auto=format&fit=crop'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-6">
+                                <p class="text-white font-cursive text-2xl sm:text-3xl drop-shadow-md">Flowers for my gorgeous baby 🌹</p>
+                            </div>
+                        </div>
+
+                        <!-- Slide 5 (Fallback or keeping one from before) -->
+                        <div class="min-w-full h-full relative flex-shrink-0">
+                            <img src="file:///C:/Users/indir/Downloads/photo1.jpg.jpeg" alt="Piyush and Neha cozy coffee date" class="w-full h-full object-cover object-center" onerror="this.src='https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&auto=format&fit=crop'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-6">
+                                <p class="text-white font-cursive text-2xl sm:text-3xl drop-shadow-md">Cozy coffee dates and endless conversations ☕❤️</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Carousel Controls -->
+                    <button id="prev-btn" onclick="prevSlide()" class="absolute left-3 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-rose-dark p-3 rounded-full shadow-lg backdrop-blur-sm transition-all hover:scale-110 active:scale-90 focus:outline-none z-20">
+                        <i class="fas fa-chevron-left text-lg"></i>
+                    </button>
+                    <button id="next-btn" onclick="nextSlide()" class="absolute right-3 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-rose-dark p-3 rounded-full shadow-lg backdrop-blur-sm transition-all hover:scale-110 active:scale-90 focus:outline-none z-20">
+                        <i class="fas fa-chevron-right text-lg"></i>
+                    </button>
+
+                    <!-- Indicators -->
+                    <div id="dots-container" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 z-20">
+                        <!-- Generated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Love Letter Section -->
+        <section class="scroll-mt-12">
+            <div class="glass-card glass-card-hover rounded-3xl p-8 sm:p-14 relative overflow-hidden border border-white/80 max-w-3xl mx-auto shadow-xl">
+                <!-- Decorative background elements -->
+                <div class="absolute top-0 right-0 p-8 text-rose-pink/20 text-9xl font-romantic pointer-events-none select-none">
+                    Love
+                </div>
+                
+                <div class="relative z-10 space-y-6 text-center sm:text-left">
+                    <div class="flex items-center justify-center sm:justify-start gap-3">
+                        <div class="w-10 h-10 rounded-full bg-rose-dark/10 flex items-center justify-center text-rose-dark">
+                            <i class="fas fa-envelope-open-text text-xl"></i>
+                        </div>
+                        <h3 class="font-cursive text-3xl sm:text-4xl text-rose-accent">A Note From My Heart</h3>
+                    </div>
+
+                    <div class="w-full h-px bg-gradient-to-r from-transparent via-rose-pink to-transparent my-4"></div>
+
+                    <p class="font-romantic text-3xl sm:text-4xl text-rose-deep leading-relaxed pt-2">
+                        Dearest Neha,
+                    </p>
+
+                    <blockquote class="font-sans text-lg sm:text-xl text-gray-700 leading-relaxed italic bg-white/50 p-6 sm:p-8 rounded-2xl border-l-4 border-rose-dark shadow-sm my-6">
+                        “With everything I have inside me, with every thought and every feeling, I want you to know that I will never make you uncomfortable, never force you into anything, and I will always love you.”
+                    </blockquote>
+
+                    <p class="text-gray-600 leading-relaxed text-base sm:text-lg">
+                        You mean the world to me, Neha. Thank you for being yourself, for bring light into my days, and for letting me love you. Happy Girlfriend’s Day!
+                    </p>
+
+                    <div class="pt-6 text-right">
+                        <p class="font-cursive text-2xl text-rose-dark">Forever & Always,</p>
+                        <p class="font-semibold text-rose-accent text-lg">Piyush ❤️</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sweet Interactive Cards Section -->
+        <section class="space-y-8">
+            <div class="text-center">
+                <h3 class="font-cursive text-4xl text-rose-dark">Why You're So Special To Me 🌸</h3>
+                <p class="text-rose-deep/70 text-sm mt-1">Tap each card to reveal a little love note</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div onclick="flipCard(this)" class="glass-card p-6 rounded-2xl cursor-pointer text-center transition-all duration-300 hover:scale-105 border border-white/60 min-h-[160px] flex flex-col justify-center items-center group">
+                    <i class="fas fa-smile-beam text-3xl text-rose-dark mb-3 group-hover:scale-125 transition-transform"></i>
+                    <p class="font-semibold text-rose-accent text-lg">Your Cute Smile</p>
+                    <p class="text-xs text-gray-500 mt-2 card-secret hidden font-medium text-rose-deep">It instantly lights up even my gloomiest days!</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div onclick="flipCard(this)" class="glass-card p-6 rounded-2xl cursor-pointer text-center transition-all duration-300 hover:scale-105 border border-white/60 min-h-[160px] flex flex-col justify-center items-center group">
+                    <i class="fas fa-hand-holding-heart text-3xl text-rose-dark mb-3 group-hover:scale-125 transition-transform"></i>
+                    <p class="font-semibold text-rose-accent text-lg">Your Kindness</p>
+                    <p class="text-xs text-gray-500 mt-2 card-secret hidden font-medium text-rose-deep">The gentle way you care makes my heart warm.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div onclick="flipCard(this)" class="glass-card p-6 rounded-2xl cursor-pointer text-center transition-all duration-300 hover:scale-105 border border-white/60 min-h-[160px] flex flex-col justify-center items-center group">
+                    <i class="fas fa-[#ff4d6d] fa-infinity text-3xl text-rose-dark mb-3 group-hover:scale-125 transition-transform"></i>
+                    <p class="font-semibold text-rose-accent text-lg">My Promise</p>
+                    <p class="text-xs text-gray-500 mt-2 card-secret hidden font-medium text-rose-deep">To respect, protect, and cherish you forever.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Footer / Ending -->
+        <footer class="text-center py-12 border-t border-rose-pink/40 space-y-4">
+            <div class="inline-block animate-pulse">
+                <i class="fas fa-heart text-4xl text-rose-dark"></i>
+            </div>
+            <h2 class="font-romantic text-5xl sm:text-6xl text-rose-dark">
+                Forever Yours, Piyush ❤️
+            </h2>
+            <p class="text-xs text-rose-deep/60 tracking-wider uppercase font-medium">
+                Made with love, especially for Neha
+            </p>
+        </footer>
+
+    </main>
+
+    <script>
+        // 1. Floating Hearts Animation Generator
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            const heartSymbols = ['❤️', '💖', '💕', '💗', '💓', '✨'];
+            const heartCount = 25;
+
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                
+                // Random position and timing
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 5 + 6) + 's';
+                heart.style.animationDelay = (Math.random() * 5) + 's';
+                heart.style.fontSize = (Math.random() * 18 + 14) + 'px';
+                
+                container.appendChild(heart);
+            }
+        }
+
+        // 2. Relationship Live Timer (Started Jan 2, 2026)
+        function updateTimer() {
+            // Start Date: 2nd January 2026 00:00:00
+            const startDate = new Date('2026-01-02T00:00:00');
+            const now = new Date();
+            
+            const diffMs = now - startDate;
+
+            if (diffMs < 0) {
+                // If current date is before Jan 2, 2026
+                document.getElementById('days').innerText = "0";
+                document.getElementById('hours').innerText = "00";
+                document.getElementById('minutes').innerText = "00";
+                document.getElementById('seconds').innerText = "00";
+                return;
+            }
+
+            const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diffMs / (1000 * 60)) % 60);
+            const seconds = Math.floor((diffMs / 1000) % 60);
+
+            document.getElementById('days').innerText = days;
+            document.getElementById('hours').innerText = hours < 10 ? '0' + hours : hours;
+            document.getElementById('minutes').innerText = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById('seconds').innerText = seconds < 10 ? '0' + seconds : seconds;
+        }
+
+        // 3. Audio Player Logic
+        let isPlaying = false;
+        const bgMusic = document.getElementById('bg-music');
+        const musicIcon = document.getElementById('music-icon');
+        const musicText = document.getElementById('music-text');
+
+        function toggleMusic() {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicIcon.className = 'fas fa-music text-xl';
+                musicText.innerText = 'Play Darkhaast 🎵';
+                isPlaying = false;
+            } else {
+                bgMusic.play().then(() => {
+                    musicIcon.className = 'fas fa-pause text-xl';
+                    musicText.innerText = 'Playing Darkhaast 🎶';
+                    isPlaying = true;
+                }).catch(err => {
+                    console.log('Audio autoplay blocked or file missing: ', err);
+                    // Fallback visual feedback
+                    alert('Click anywhere on the page first, or ensure darkhaast.mp3 is in the same folder!');
+                });
+            }
+        }
+
+        // 4. Photo Gallery Carousel Logic
+        let currentSlide = 0;
+        const track = document.getElementById('gallery-track');
+        const slides = track.children;
+        const totalSlides = slides.length;
+        const dotsContainer = document.getElementById('dots-container');
+
+        function initGalleryDots() {
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('button');
+                dot.className = `w-3 h-3 rounded-full transition-all duration-300 ${i === 0 ? 'bg-white w-6' : 'bg-white/50'}`;
+                dot.onclick = () => goToSlide(i);
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        function updateGallery() {
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            const dots = dotsContainer.children;
+            for (let i = 0; i < dots.length; i++) {
+                if (i === currentSlide) {
+                    dots[i].className = 'w-6 h-3 rounded-full bg-white transition-all duration-300';
+                } else {
+                    dots[i].className = 'w-3 h-3 rounded-full bg-white/50 transition-all duration-300';
+                }
+            }
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateGallery();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateGallery();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateGallery();
+        }
+
+        // Auto advance gallery every 5 seconds
+        setInterval(nextSlide, 5000);
+
+        // 5. Scroll Helper
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 6. Interactive Card Flip / Secret reveal
+        function flipCard(card) {
+            const secret = card.querySelector('.card-secret');
+            if (secret) {
+                secret.classList.toggle('hidden');
+            }
+        }
+
+
+        // Initialize Everything on Load
+        window.onload = function() {
+            createHearts();
+            updateTimer();
+            setInterval(updateTimer, 1000);
+            initGalleryDots();
+
+            // Try playing audio on first click on document
+            document.body.addEventListener('click', function autoPlayOnce() {
+                if (!isPlaying) {
+                    bgMusic.play().then(() => {
+                        musicIcon.className = 'fas fa-pause text-xl';
+                        musicText.innerText = 'Playing Darkhaast 🎶';
+                        isPlaying = true;
+                    }).catch(() => {});
+                }
+                document.body.removeEventListener('click', autoPlayOnce);
+            }, { once: true });
+        };
+    </script>
+</body>
+</html>
